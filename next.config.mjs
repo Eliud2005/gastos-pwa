@@ -16,6 +16,10 @@ const nextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
+    // 👇 Esto le dice a Turbopack que @/ apunta a la raíz del proyecto
+    resolveAlias: {
+      "@": "./",
+    },
     rules: {
       "*.css": {
         loaders: ["@tailwindcss/turbopack"],
@@ -25,5 +29,4 @@ const nextConfig = {
   },
 };
 
-// Envolver la configuración con la PWA
 export default withPWA(nextConfig);
